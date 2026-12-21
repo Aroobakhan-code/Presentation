@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>From JavaScript to React: course outline</title>
+<meta name="claude:search" content="A presentation-style website for a web development course covering modules 5 to 11, from JavaScript fundamentals to React. Viewers move through one screen per module with buttons or arrow keys. Also works as a course syllabus or curriculum slideshow.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0f172a;--panel:#1a2540;--ink:#eef2fb;--mute:#a9b5cf;--line:#2b3958;--js:#f7df1e;--ts:#6aa9e9;--re:#61dafb;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font:400 clamp(17px,1.6vw,23px)/1.5 "Source Sans 3",system-ui,sans-serif}
+main{height:100%;overflow-y:auto;scroll-snap-type:y proximity;scroll-behavior:smooth}
+section{min-height:100%;scroll-snap-align:start;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr)}
+h1,h2,.n{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.02;letter-spacing:-.02em}
+.side{background:var(--panel);color:var(--c,var(--js));padding:6vmin;display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+.n{font-size:clamp(72px,17vw,240px);font-weight:800}
+h2{font-size:clamp(30px,3.8vw,58px);font-weight:800;overflow-wrap:break-word}
+.body{padding:6vmin 7vmin 90px;align-self:center}
+ul{list-style:none;padding:0}
+li{padding:.7em 0;border-bottom:1px solid var(--line)}
+.def{font-size:1.15em;margin-bottom:1em;max-width:55ch}
+.body li b{font-weight:600}
+.body li span{display:block;color:var(--mute);font-size:.9em;max-width:60ch}
+.map li b{font-weight:600}
+.cover{display:flex;flex-direction:column;justify-content:center;background:var(--panel);color:var(--js);padding:8vmin}
+h1{font-size:clamp(46px,9vw,136px);font-weight:800;max-width:11ch}
+.cover p{margin-top:.8em;font-size:1.25em;max-width:36ch}
+.map .body ul{columns:1}
+a{color:inherit}
+.map a{display:flex;gap:1em;text-decoration:none}
+.map a:hover{text-decoration:underline}
+.map a b{min-width:1.6em}
+nav{position:fixed;right:16px;bottom:0;padding:12px 0 calc(12px + env(safe-area-inset-bottom,0px));display:flex;gap:8px;align-items:center;z-index:2}
+button{font:600 16px "Source Sans 3",sans-serif;padding:8px 16px;border-radius:6px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--ts);outline-offset:2px}
+#count{background:var(--bg);padding:4px 10px;border-radius:6px;font-size:15px}
+@media(max-width:700px){section{grid-template-columns:1fr;grid-template-rows:auto 1fr}.n{font-size:64px}.body{align-self:start}}
+@media(prefers-reduced-motion:reduce){main{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<main id="deck">
+<section class="cover"><h1>From JavaScript to React</h1><p>Modules 5 to 11: language fundamentals, the browser, modern tooling, AI-assisted coding, TypeScript and React.</p></section>
+<section class="map"><div class="side"><h2>What we’ll cover</h2><p>Seven modules, from the basics of JavaScript to React.</p></div><div class="body"><ul id="toc"></ul></div></section>
+</main>
+<nav aria-label="Slides"><span id="count"></span><button id="prev">Previous</button><button id="next">Next</button></nav>
+<script>
+const M=[
+["JavaScript fundamentals",["Variables, data types, and operators in JavaScript","Functions, scope, and control flow","Arrays and objects fundamentals"],"JavaScript is the programming language that makes web pages work and respond. This module covers its basic building blocks."],
+["DOM manipulation and events",["Selecting and manipulating DOM elements","Event handling and event listeners","Building interactive UI behavior"],"The DOM (Document Object Model) is the browser’s tree-like map of a page. JavaScript uses it to change content and react to clicks or typing."],
+["Asynchronous JavaScript",["Callbacks, promises, and async/await","Fetching data with the Fetch API","Handling errors in asynchronous code"],"Asynchronous code lets a program wait for slow tasks, such as loading data from a server, without freezing the page."],
+["Modern JavaScript (ES6+) and tooling",["Arrow functions, destructuring, spread/rest operators","Modules and modern JavaScript project structure","Introduction to npm and package management"],"ES6+ means the newer versions of JavaScript. Together with tools like npm, they make code shorter, cleaner and easier to organize."],
+["AI-assisted JavaScript development",["Using AI coding assistants (GitHub Copilot, ChatGPT) to write, explain, and debug JavaScript","Prompting strategies for effective AI-assisted coding","Code review and validation of AI-generated code"],"AI-assisted development means using AI tools to help write, explain and fix code, while the developer checks the result."],
+["Introduction to TypeScript",["Why TypeScript? Static typing basics","Types, interfaces, and type inference","Migrating JavaScript code to TypeScript"],"TypeScript is JavaScript with types added. It catches many mistakes before the code runs.","--ts"],
+["Introduction to ReactJS",["React fundamentals: components, JSX, and the virtual DOM","Props and component composition","Rendering lists and conditional UI"],"React is a JavaScript library for building user interfaces from small, reusable pieces called components.","--re"]];
+const D=[
+["Variables store values, data types describe their kind (number, text, true/false), and operators work on them.","Functions are reusable blocks of code, scope decides where a variable can be used, and control flow (if, loops) decides what runs.","Arrays hold ordered lists of values. Objects hold related data as name and value pairs."],
+["Finding elements on a page and changing their text, style or attributes.","An event is an action such as a click or key press. A listener is code that runs when it happens.","Making the screen respond to the user, for example showing, hiding or adding items."],
+["Ways to run code after a slow task finishes. async/await makes it read step by step.","A built-in browser tool that requests data from a server.","Catching problems, such as a failed request, with try/catch so the app does not break."],
+["Arrow functions are shorter functions, destructuring pulls values out of arrays or objects, and spread/rest expands or collects them.","Modules split code into separate files that share what they need through import and export.","npm is a tool for installing and managing packages, which are ready-made code made by others."],
+["AI tools suggest code, explain it in plain language and help find bugs.","Giving the AI clear instructions, context and examples to get better answers.","Reading and testing AI code to make sure it is correct and safe."],
+["Static typing means the kind of each value is checked before the code runs.","Types and interfaces describe the shape of data. Inference means TypeScript works out a type by itself.","Moving a project to TypeScript, usually one file at a time, while adding types."],
+["Components are reusable UI pieces, JSX is HTML-like syntax in JavaScript, and the virtual DOM is a memory copy React uses to update the page efficiently.","Props pass data into a component. Composition means building bigger components from smaller ones.","Showing many items from an array, and showing parts of the screen only when a condition is true."]];
+const deck=document.getElementById('deck'),toc=document.getElementById('toc');
+M.forEach(([t,items,lab,c],i)=>{
+const n=i+5,s=document.createElement('section');s.id='m'+n;
+if(c)s.style.setProperty('--c',`var(${c})`);
+s.innerHTML=`<div class="side"><div class="n">${n}</div><h2>${t}</h2></div><div class="body"><p class="def">${lab}</p><ul>${items.map((x,j)=>`<li><b>${x}</b><span>${D[i][j]}</span></li>`).join('')}</ul></div>`;
+deck.append(s);
+toc.insertAdjacentHTML('beforeend',`<li><a href="#m${n}"><b>${n}</b>${t}</a></li>`);
+});
+const S=[...deck.children],count=document.getElementById('count');
+let cur=0;
+function update(){const y=deck.scrollTop+deck.clientHeight/3;cur=S.reduce((a,s,i)=>s.offsetTop-S[0].offsetTop<=y?i:a,0);count.textContent=`${cur+1} / ${S.length}`}
+function go(d){const i=Math.max(0,Math.min(S.length-1,cur+d));S[i].scrollIntoView();}
+deck.addEventListener('scroll',update);
+document.getElementById('prev').onclick=()=>go(-1);
+document.getElementById('next').onclick=()=>go(1);
+addEventListener('keydown',e=>{
+if(['ArrowRight','ArrowDown','PageDown'].includes(e.key)||(e.key===' '&&e.target.tagName!=='BUTTON')){e.preventDefault();go(1)}
+if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key)){e.preventDefault();go(-1)}});
+update();
+</script>
+</body>
+</html>
